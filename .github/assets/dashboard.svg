@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <clipPath id="rounded-frame"><rect width="1600" height="900" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#rounded-frame)">
+    <!-- Background -->
+    <rect width="1600" height="900" fill="#0d1117"/>
+
+    <!-- Window chrome bar -->
+    <rect width="1600" height="40" fill="#161b22"/>
+    <circle cx="20" cy="20" r="6" fill="#ff5f57"/>
+    <circle cx="40" cy="20" r="6" fill="#febc2e"/>
+    <circle cx="60" cy="20" r="6" fill="#28c840"/>
+    <text x="800" y="25" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="13" text-anchor="middle">FORGE Control Plane</text>
+
+    <!-- Left sidebar -->
+    <rect x="0" y="40" width="240" height="860" fill="#161b22"/>
+    <rect x="0" y="40" width="240" height="860" fill="none" stroke="#30363d" stroke-width="1"/>
+
+    <!-- Sidebar logo area -->
+    <circle cx="32" cy="72" r="14" fill="#a855f7" opacity="0.15"/>
+    <text x="32" y="77" fill="#a855f7" font-family="system-ui, -apple-system, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">F</text>
+    <text x="56" y="77" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold">FORGE</text>
+
+    <!-- Sidebar nav items -->
+    <rect x="12" y="104" width="216" height="36" rx="6" fill="#a855f7" opacity="0.12"/>
+    <text x="44" y="126" fill="#a855f7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Dashboard</text>
+
+    <text x="44" y="166" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="13">Sandboxes</text>
+    <text x="44" y="202" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="13">Network Policies</text>
+    <text x="44" y="238" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="13">Capabilities</text>
+    <text x="44" y="274" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="13">Audit Log</text>
+    <text x="44" y="310" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="13">Settings</text>
+
+    <!-- Sidebar footer -->
+    <text x="24" y="870" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="11">v0.1.0 | Apache-2.0</text>
+
+    <!-- Main content area -->
+    <!-- Header bar -->
+    <rect x="240" y="40" width="1360" height="56" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <text x="272" y="74" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="bold">Sandbox Management Overview</text>
+    <text x="1480" y="74" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12" text-anchor="end">Uptime: 14d 7h 23m</text>
+
+    <!-- Stats cards row -->
+    <!-- Card 1: Active Sandboxes -->
+    <rect x="272" y="116" width="250" height="110" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <rect x="272" y="116" width="4" height="110" rx="2" fill="#a855f7"/>
+    <text x="296" y="148" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">ACTIVE SANDBOXES</text>
+    <text x="296" y="192" fill="#a855f7" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="bold">142</text>
+    <text x="356" y="192" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="14">/ 1,800 max</text>
+
+    <!-- Card 2: CPU Utilization -->
+    <rect x="542" y="116" width="250" height="110" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <rect x="542" y="116" width="4" height="110" rx="2" fill="#58a6ff"/>
+    <text x="566" y="148" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">CPU UTILIZATION</text>
+    <text x="566" y="192" fill="#58a6ff" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="bold">67%</text>
+    <text x="636" y="192" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="14">avg load</text>
+
+    <!-- Card 3: Memory Used -->
+    <rect x="812" y="116" width="250" height="110" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <rect x="812" y="116" width="4" height="110" rx="2" fill="#3fb950"/>
+    <text x="836" y="148" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">MEMORY USED</text>
+    <text x="836" y="192" fill="#3fb950" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="bold">38.4</text>
+    <text x="930" y="192" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="14">GB / 256 GB</text>
+
+    <!-- Card 4: Syscalls Blocked -->
+    <rect x="1082" y="116" width="250" height="110" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <rect x="1082" y="116" width="4" height="110" rx="2" fill="#ef4444"/>
+    <text x="1106" y="148" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">SYSCALLS BLOCKED (24H)</text>
+    <text x="1106" y="192" fill="#ef4444" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="bold">2,891</text>
+    <text x="1230" y="192" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="14">denied</text>
+
+    <!-- Main chart: Syscall Activity -->
+    <rect x="272" y="246" width="728" height="360" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="296" y="278" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Syscall Activity (24h)</text>
+    <text x="976" y="278" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="end">Real-time</text>
+
+    <!-- Chart grid lines -->
+    <line x1="320" y1="310" x2="960" y2="310" stroke="#30363d" stroke-width="0.5"/>
+    <line x1="320" y1="360" x2="960" y2="360" stroke="#30363d" stroke-width="0.5"/>
+    <line x1="320" y1="410" x2="960" y2="410" stroke="#30363d" stroke-width="0.5"/>
+    <line x1="320" y1="460" x2="960" y2="460" stroke="#30363d" stroke-width="0.5"/>
+    <line x1="320" y1="510" x2="960" y2="510" stroke="#30363d" stroke-width="0.5"/>
+    <line x1="320" y1="560" x2="960" y2="560" stroke="#30363d" stroke-width="0.5"/>
+
+    <!-- Y-axis labels -->
+    <text x="308" y="314" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" text-anchor="end">15k</text>
+    <text x="308" y="364" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" text-anchor="end">12k</text>
+    <text x="308" y="414" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" text-anchor="end">9k</text>
+    <text x="308" y="464" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" text-anchor="end">6k</text>
+    <text x="308" y="514" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" text-anchor="end">3k</text>
+    <text x="308" y="564" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" text-anchor="end">0</text>
+
+    <!-- X-axis labels -->
+    <text x="360" y="585" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" text-anchor="middle">00:00</text>
+    <text x="488" y="585" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" text-anchor="middle">06:00</text>
+    <text x="616" y="585" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" text-anchor="middle">12:00</text>
+    <text x="744" y="585" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" text-anchor="middle">18:00</text>
+    <text x="872" y="585" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" text-anchor="middle">24:00</text>
+
+    <!-- Allowed syscalls line (purple) -->
+    <polyline points="340,380 370,370 400,390 430,360 460,350 490,340 520,355 550,330 580,345 610,320 640,335 670,310 700,325 730,315 760,330 790,310 820,320 850,305 880,315 910,300 940,310" stroke="#a855f7" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Area fill under allowed line -->
+    <polyline points="340,380 370,370 400,390 430,360 460,350 490,340 520,355 550,330 580,345 610,320 640,335 670,310 700,325 730,315 760,330 790,310 820,320 850,305 880,315 910,300 940,310 940,560 340,560" fill="#a855f7" opacity="0.06"/>
+
+    <!-- Blocked syscalls line (red) -->
+    <polyline points="340,530 370,525 400,528 430,520 460,518 490,522 520,515 550,510 580,512 610,508 640,505 670,510 700,502 730,498 760,504 790,496 820,500 850,492 880,495 910,488 940,490" stroke="#ef4444" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 3"/>
+
+    <!-- Legend -->
+    <line x1="680" y1="270" x2="700" y2="270" stroke="#a855f7" stroke-width="2"/>
+    <text x="706" y="274" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">Allowed</text>
+    <line x1="780" y1="270" x2="800" y2="270" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2"/>
+    <text x="806" y="274" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">Blocked</text>
+
+    <!-- Resource Gauges Panel -->
+    <rect x="1020" y="246" width="312" height="170" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="1044" y="278" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Resource Utilization</text>
+
+    <!-- CPU gauge bar -->
+    <text x="1044" y="310" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">CPU</text>
+    <rect x="1090" y="298" width="200" height="16" rx="4" fill="#30363d"/>
+    <rect x="1090" y="298" width="134" height="16" rx="4" fill="#58a6ff"/>
+    <text x="1300" y="310" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">67%</text>
+
+    <!-- Memory gauge bar -->
+    <text x="1044" y="342" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">MEM</text>
+    <rect x="1090" y="330" width="200" height="16" rx="4" fill="#30363d"/>
+    <rect x="1090" y="330" width="60" height="16" rx="4" fill="#3fb950"/>
+    <text x="1300" y="342" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">15%</text>
+
+    <!-- IO gauge bar -->
+    <text x="1044" y="374" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">I/O</text>
+    <rect x="1090" y="362" width="200" height="16" rx="4" fill="#30363d"/>
+    <rect x="1090" y="362" width="88" height="16" rx="4" fill="#d29922"/>
+    <text x="1300" y="374" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">44%</text>
+
+    <!-- Network gauge bar -->
+    <text x="1044" y="406" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">NET</text>
+    <rect x="1090" y="394" width="200" height="16" rx="4" fill="#30363d"/>
+    <rect x="1090" y="394" width="46" height="16" rx="4" fill="#a855f7"/>
+    <text x="1300" y="406" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">23%</text>
+
+    <!-- Network Policies mini panel -->
+    <rect x="1020" y="436" width="312" height="170" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="1044" y="468" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Network Policies</text>
+
+    <!-- Table header -->
+    <text x="1044" y="496" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600">ENDPOINT</text>
+    <text x="1220" y="496" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600">ACTION</text>
+    <text x="1290" y="496" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600">HITS</text>
+    <line x1="1036" y1="502" x2="1316" y2="502" stroke="#30363d" stroke-width="0.5"/>
+
+    <!-- Table rows -->
+    <text x="1044" y="522" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="11">api.openai.com:443</text>
+    <rect x="1212" y="511" width="48" height="18" rx="4" fill="#3fb950" opacity="0.15"/>
+    <text x="1222" y="524" fill="#3fb950" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600">ALLOW</text>
+    <text x="1294" y="522" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">8.2k</text>
+
+    <text x="1044" y="546" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="11">huggingface.co:443</text>
+    <rect x="1212" y="535" width="48" height="18" rx="4" fill="#3fb950" opacity="0.15"/>
+    <text x="1222" y="548" fill="#3fb950" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600">ALLOW</text>
+    <text x="1294" y="546" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11">3.1k</text>
+
+    <text x="1044" y="570" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="11">169.254.169.254</text>
+    <rect x="1212" y="559" width="42" height="18" rx="4" fill="#ef4444" opacity="0.15"/>
+    <text x="1222" y="572" fill="#ef4444" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600">DENY</text>
+    <text x="1294" y="570" fill="#ef4444" font-family="system-ui, -apple-system, sans-serif" font-size="11">412</text>
+
+    <text x="1044" y="594" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="11">*.internal:*</text>
+    <rect x="1212" y="583" width="42" height="18" rx="4" fill="#ef4444" opacity="0.15"/>
+    <text x="1222" y="596" fill="#ef4444" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600">DENY</text>
+    <text x="1294" y="594" fill="#ef4444" font-family="system-ui, -apple-system, sans-serif" font-size="11">89</text>
+
+    <!-- Bottom section: Agent Isolation Table -->
+    <rect x="272" y="626" width="1060" height="240" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="296" y="658" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Active Agent Sandboxes</text>
+    <text x="1308" y="658" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="end">Showing 5 of 142</text>
+
+    <!-- Table header -->
+    <text x="296" y="690" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">SANDBOX ID</text>
+    <text x="440" y="690" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">AGENT</text>
+    <text x="580" y="690" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">STATUS</text>
+    <text x="680" y="690" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">CPU</text>
+    <text x="760" y="690" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">MEMORY</text>
+    <text x="860" y="690" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">UPTIME</text>
+    <text x="970" y="690" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">SECCOMP PROFILE</text>
+    <text x="1140" y="690" fill="#484f58" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">NETWORK</text>
+    <line x1="288" y1="698" x2="1308" y2="698" stroke="#30363d" stroke-width="0.5"/>
+
+    <!-- Row 1 -->
+    <text x="296" y="722" fill="#a855f7" font-family="system-ui, -apple-system, sans-serif" font-size="12">forge-a7f3e</text>
+    <text x="440" y="722" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="12">code-review-bot</text>
+    <rect x="572" y="710" width="56" height="20" rx="4" fill="#3fb950" opacity="0.15"/>
+    <text x="582" y="724" fill="#3fb950" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">Running</text>
+    <text x="680" y="722" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">34%</text>
+    <text x="760" y="722" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">256 MB</text>
+    <text x="860" y="722" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">4h 12m</text>
+    <text x="970" y="722" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">ai-agent</text>
+    <text x="1140" y="722" fill="#3fb950" font-family="system-ui, -apple-system, sans-serif" font-size="12">2 endpoints</text>
+    <line x1="288" y1="734" x2="1308" y2="734" stroke="#21262d" stroke-width="0.5"/>
+
+    <!-- Row 2 -->
+    <text x="296" y="756" fill="#a855f7" font-family="system-ui, -apple-system, sans-serif" font-size="12">forge-b2d8c</text>
+    <text x="440" y="756" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="12">data-pipeline</text>
+    <rect x="572" y="744" width="56" height="20" rx="4" fill="#3fb950" opacity="0.15"/>
+    <text x="582" y="758" fill="#3fb950" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">Running</text>
+    <text x="680" y="756" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">89%</text>
+    <text x="760" y="756" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">512 MB</text>
+    <text x="860" y="756" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">12h 47m</text>
+    <text x="970" y="756" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">ai-agent</text>
+    <text x="1140" y="756" fill="#3fb950" font-family="system-ui, -apple-system, sans-serif" font-size="12">1 endpoint</text>
+    <line x1="288" y1="768" x2="1308" y2="768" stroke="#21262d" stroke-width="0.5"/>
+
+    <!-- Row 3 -->
+    <text x="296" y="790" fill="#a855f7" font-family="system-ui, -apple-system, sans-serif" font-size="12">forge-c9a1f</text>
+    <text x="440" y="790" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="12">web-scraper</text>
+    <rect x="572" y="778" width="56" height="20" rx="4" fill="#d29922" opacity="0.15"/>
+    <text x="582" y="792" fill="#d29922" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">Throttled</text>
+    <text x="680" y="790" fill="#d29922" font-family="system-ui, -apple-system, sans-serif" font-size="12">100%</text>
+    <text x="760" y="790" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">480 MB</text>
+    <text x="860" y="790" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">2h 03m</text>
+    <text x="970" y="790" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">restricted</text>
+    <text x="1140" y="790" fill="#d29922" font-family="system-ui, -apple-system, sans-serif" font-size="12">5 endpoints</text>
+    <line x1="288" y1="802" x2="1308" y2="802" stroke="#21262d" stroke-width="0.5"/>
+
+    <!-- Row 4 -->
+    <text x="296" y="824" fill="#a855f7" font-family="system-ui, -apple-system, sans-serif" font-size="12">forge-d4e7b</text>
+    <text x="440" y="824" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="12">test-runner</text>
+    <rect x="572" y="812" width="56" height="20" rx="4" fill="#3fb950" opacity="0.15"/>
+    <text x="582" y="826" fill="#3fb950" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">Running</text>
+    <text x="680" y="824" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">12%</text>
+    <text x="760" y="824" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">128 MB</text>
+    <text x="860" y="824" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">0h 34m</text>
+    <text x="970" y="824" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">ai-agent</text>
+    <text x="1140" y="824" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">0 endpoints</text>
+    <line x1="288" y1="836" x2="1308" y2="836" stroke="#21262d" stroke-width="0.5"/>
+
+    <!-- Row 5 -->
+    <text x="296" y="854" fill="#a855f7" font-family="system-ui, -apple-system, sans-serif" font-size="12">forge-e8f2a</text>
+    <text x="440" y="854" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="12">deploy-agent</text>
+    <rect x="572" y="842" width="56" height="20" rx="4" fill="#ef4444" opacity="0.15"/>
+    <text x="582" y="856" fill="#ef4444" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">Blocked</text>
+    <text x="680" y="854" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">0%</text>
+    <text x="760" y="854" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">0 MB</text>
+    <text x="860" y="854" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">--</text>
+    <text x="970" y="854" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12">restricted</text>
+    <text x="1140" y="854" fill="#ef4444" font-family="system-ui, -apple-system, sans-serif" font-size="12">policy violation</text>
+  </g>
+</svg>

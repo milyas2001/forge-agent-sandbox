@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="24" fill="#0d1117"/>
+  <!-- Anvil body -->
+  <path d="M30 62 L36 52 L84 52 L90 62 Z" fill="#a855f7"/>
+  <rect x="32" y="62" width="56" height="14" rx="2" fill="#a855f7"/>
+  <path d="M26 76 L32 62 L88 62 L94 76 Z" fill="#9333ea"/>
+  <!-- Anvil base -->
+  <rect x="38" y="76" width="44" height="8" rx="2" fill="#7e22ce"/>
+  <rect x="42" y="84" width="36" height="6" rx="2" fill="#6b21a8"/>
+  <!-- Anvil horn (left side) -->
+  <path d="M30 62 L18 58 L18 62 L30 66 Z" fill="#9333ea"/>
+  <!-- Anvil face highlight -->
+  <rect x="36" y="52" width="48" height="3" rx="1" fill="#c084fc" opacity="0.4"/>
+  <!-- Lightning bolt -->
+  <path d="M66 16 L54 42 L64 42 L52 56 L70 34 L60 34 L72 16 Z" fill="#a855f7"/>
+  <path d="M64 20 L56 38 L63 38 L55 50 L67 36 L61 36 L68 20 Z" fill="#c4b5fd" opacity="0.6"/>
+  <!-- Sparks from anvil -->
+  <circle cx="44" cy="48" r="1.5" fill="#e9d5ff" opacity="0.8"/>
+  <circle cx="50" cy="44" r="1" fill="#e9d5ff" opacity="0.6"/>
+  <circle cx="76" cy="46" r="1.2" fill="#e9d5ff" opacity="0.7"/>
+  <circle cx="82" cy="50" r="1" fill="#e9d5ff" opacity="0.5"/>
+  <circle cx="38" cy="46" r="0.8" fill="#e9d5ff" opacity="0.9"/>
+  <!-- Ground reflection -->
+  <ellipse cx="60" cy="96" rx="30" ry="4" fill="#a855f7" opacity="0.08"/>
+</svg>
