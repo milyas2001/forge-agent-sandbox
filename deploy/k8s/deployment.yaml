@@ -1,0 +1,340 @@
+---
+# FORGE Governor DaemonSet
+# Runs on every node to monitor and govern agent sandboxes.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: forge-governor
+  namespace: forge-system
+  labels:
+    app.kubernetes.io/name: forge-governor
+    app.kubernetes.io/component: governor
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: forge-governor
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: forge-governor
+        app.kubernetes.io/component: governor
+    spec:
+      serviceAccountName: forge-controller
+      hostPID: true
+      hostNetwork: false
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          effect: NoSchedule
+      containers:
+        - name: governor
+          image: forge/forge:latest
+          command: ["forge-governor"]
+          args: ["start", "--api-addr", "0.0.0.0:9092", "--interval", "1"]
+          ports:
+            - name: api
+              containerPort: 9092
+              protocol: TCP
+          volumeMounts:
+            - name: cgroup
+              mountPath: /sys/fs/cgroup
+              readOnly: false
+            - name: config
+              mountPath: /opt/forge/config
+              readOnly: true
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: api
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: api
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          securityContext:
+            privileged: true
+      volumes:
+        - name: cgroup
+          hostPath:
+            path: /sys/fs/cgroup
+            type: Directory
+        - name: config
+          configMap:
+            name: forge-config
+---
+# FORGE Sandbox Controller Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forge-sandbox-controller
+  namespace: forge-system
+  labels:
+    app.kubernetes.io/name: forge-sandbox-controller
+    app.kubernetes.io/component: sandbox
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: forge-sandbox-controller
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: forge-sandbox-controller
+        app.kubernetes.io/component: sandbox
+    spec:
+      serviceAccountName: forge-controller
+      containers:
+        - name: sandbox
+          image: forge/forge:latest
+          command: ["forge-sandbox"]
+          args: ["run", "--config", "/opt/forge/config/forge.toml"]
+          ports:
+            - name: api
+              containerPort: 9090
+              protocol: TCP
+          volumeMounts:
+            - name: cgroup
+              mountPath: /sys/fs/cgroup
+              readOnly: false
+            - name: config
+              mountPath: /opt/forge/config
+              readOnly: true
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "2000m"
+              memory: "2Gi"
+          securityContext:
+            privileged: true
+            capabilities:
+              add:
+                - SYS_ADMIN
+                - SYS_PTRACE
+                - NET_ADMIN
+                - MKNOD
+      volumes:
+        - name: cgroup
+          hostPath:
+            path: /sys/fs/cgroup
+            type: Directory
+        - name: config
+          configMap:
+            name: forge-config
+---
+# FORGE Code Executor Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forge-executor
+  namespace: forge-system
+  labels:
+    app.kubernetes.io/name: forge-executor
+    app.kubernetes.io/component: executor
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: forge-executor
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: forge-executor
+        app.kubernetes.io/component: executor
+    spec:
+      serviceAccountName: forge-controller
+      containers:
+        - name: executor
+          image: forge/forge:latest
+          command: ["forge-executor"]
+          args: ["daemon", "--addr", "0.0.0.0:9091"]
+          ports:
+            - name: api
+              containerPort: 9091
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "4000m"
+              memory: "4Gi"
+          volumeMounts:
+            - name: config
+              mountPath: /opt/forge/config
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: forge-config
+---
+# FORGE Dashboard Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forge-dashboard
+  namespace: forge-system
+  labels:
+    app.kubernetes.io/name: forge-dashboard
+    app.kubernetes.io/component: dashboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: forge-dashboard
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: forge-dashboard
+        app.kubernetes.io/component: dashboard
+    spec:
+      containers:
+        - name: dashboard
+          image: nginx:alpine
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          volumeMounts:
+            - name: dashboard-dist
+              mountPath: /usr/share/nginx/html
+              readOnly: true
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+      volumes:
+        - name: dashboard-dist
+          configMap:
+            name: forge-dashboard-dist
+---
+# Services
+apiVersion: v1
+kind: Service
+metadata:
+  name: forge-governor
+  namespace: forge-system
+  labels:
+    app.kubernetes.io/name: forge-governor
+spec:
+  selector:
+    app.kubernetes.io/name: forge-governor
+  ports:
+    - name: api
+      port: 9092
+      targetPort: api
+      protocol: TCP
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: forge-sandbox-controller
+  namespace: forge-system
+  labels:
+    app.kubernetes.io/name: forge-sandbox-controller
+spec:
+  selector:
+    app.kubernetes.io/name: forge-sandbox-controller
+  ports:
+    - name: api
+      port: 9090
+      targetPort: api
+      protocol: TCP
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: forge-executor
+  namespace: forge-system
+  labels:
+    app.kubernetes.io/name: forge-executor
+spec:
+  selector:
+    app.kubernetes.io/name: forge-executor
+  ports:
+    - name: api
+      port: 9091
+      targetPort: api
+      protocol: TCP
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: forge-dashboard
+  namespace: forge-system
+  labels:
+    app.kubernetes.io/name: forge-dashboard
+spec:
+  selector:
+    app.kubernetes.io/name: forge-dashboard
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+  type: ClusterIP
+---
+# ConfigMap for FORGE configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: forge-config
+  namespace: forge-system
+  labels:
+    app.kubernetes.io/name: forge
+data:
+  forge.toml: |
+    [sandbox]
+    rootfs_path = "/opt/forge/rootfs"
+    enable_networking = false
+    hostname_prefix = "forge-agent"
+
+    [sandbox.namespaces]
+    mount = true
+    pid = true
+    net = true
+    user = true
+    uts = true
+    ipc = true
+
+    [sandbox.cgroup]
+    memory_limit = "512M"
+    cpu_quota_percent = 50
+    pids_max = 64
+    io_weight = 100
+
+    [sandbox.seccomp]
+    profile = "ai-agent"
+    log_violations = true
+
+    [governor]
+    interval_secs = 1
+    dry_run = false
+    api_addr = "0.0.0.0:9092"
+
+    [governor.thresholds]
+    cpu_warning_pct = 80.0
+    cpu_critical_pct = 95.0
+    memory_warning_pct = 75.0
+    memory_critical_pct = 90.0
+
+    [governor.budget]
+    default_budget = 1000.0
+    cpu_cost_per_sec = 1.0
+    memory_cost_per_mb_sec = 0.1
