@@ -1,0 +1,37 @@
+# Rust
+/target/
+**/target/
+**/*.rs.bk
+Cargo.lock
+
+# eBPF build artifacts
+ebpf/*.o
+ebpf/*.ll
+
+# Node / Dashboard
+dashboard/node_modules/
+dashboard/dist/
+dashboard/build/
+dashboard/.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime
+*.log
+*.pid
+/var/
+/tmp/forge-*
+
+# Secrets
+*.key
+*.pem
+!ebpf/*.c
