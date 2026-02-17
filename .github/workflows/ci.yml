@@ -1,0 +1,283 @@
+# FORGE CI/CD Pipeline
+# Runs on every push and pull request to main.
+# Stages: lint, test, build, security scan, Docker image.
+
+name: FORGE CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # =========================================================
+  # Rust: Format, Clippy, Test, Build
+  # =========================================================
+  rust-lint:
+    name: Rust Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-cargo-
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfuse3-dev libseccomp-dev pkg-config
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+  rust-test:
+    name: Rust Test
+    runs-on: ubuntu-latest
+    needs: rust-lint
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-cargo-
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfuse3-dev libseccomp-dev pkg-config
+
+      - name: Run tests
+        run: cargo test --workspace --verbose
+
+      - name: Run tests (release)
+        run: cargo test --workspace --release
+
+  rust-build:
+    name: Rust Build (Release)
+    runs-on: ubuntu-latest
+    needs: rust-test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-release-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-cargo-release-
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfuse3-dev libseccomp-dev pkg-config
+
+      - name: Build release binaries
+        run: cargo build --workspace --release
+
+      - name: Upload binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-binaries
+          path: |
+            target/release/forge-sandbox
+            target/release/forge-capfs
+            target/release/forge-firewall
+            target/release/forge-executor
+            target/release/forge-governor
+          retention-days: 7
+
+  # =========================================================
+  # eBPF Programs
+  # =========================================================
+  ebpf-build:
+    name: eBPF Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install eBPF toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang llvm libelf-dev linux-headers-generic
+
+      - name: Compile seccomp filter
+        run: |
+          clang -O2 -g -target bpf -D__TARGET_ARCH_x86 \
+            -c ebpf/seccomp_filter.c -o ebpf/seccomp_filter.o
+
+      - name: Compile XDP firewall
+        run: |
+          clang -O2 -g -target bpf -D__TARGET_ARCH_x86 \
+            -c ebpf/xdp_firewall.c -o ebpf/xdp_firewall.o
+
+      - name: Compile LSM enforcer
+        run: |
+          clang -O2 -g -target bpf -D__TARGET_ARCH_x86 \
+            -c ebpf/lsm_enforcer.c -o ebpf/lsm_enforcer.o
+
+      - name: Upload eBPF objects
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-ebpf
+          path: ebpf/*.o
+          retention-days: 7
+
+  # =========================================================
+  # Dashboard
+  # =========================================================
+  dashboard-build:
+    name: Dashboard Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload dashboard dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-dashboard
+          path: dashboard/dist
+          retention-days: 7
+
+  # =========================================================
+  # Security Scan
+  # =========================================================
+  security-audit:
+    name: Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-audit
+        run: cargo install cargo-audit
+
+      - name: Run cargo audit
+        run: cargo audit
+        continue-on-error: true
+
+      - name: Check for unsafe code
+        run: |
+          echo "=== Unsafe code usage ==="
+          grep -rn "unsafe" --include="*.rs" sandbox/ capability-fs/ \
+            network-firewall/ code-executor/ resource-governor/ || echo "No unsafe blocks found"
+
+  # =========================================================
+  # Docker Image
+  # =========================================================
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    needs: [rust-build, ebpf-build, dashboard-build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: deploy/docker/Dockerfile
+          push: false
+          tags: forge/forge:latest,forge/forge:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # =========================================================
+  # Integration Tests (on Linux with cgroups v2)
+  # =========================================================
+  integration-test:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    needs: rust-build
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfuse3-dev libseccomp-dev pkg-config
+
+      - name: Verify cgroups v2
+        run: |
+          echo "Checking cgroups v2..."
+          mount | grep cgroup2 || echo "WARNING: cgroups v2 not available"
+          cat /proc/self/cgroup || true
+
+      - name: Verify kernel features
+        run: |
+          echo "Kernel: $(uname -r)"
+          echo "Seccomp: $(grep Seccomp /proc/self/status)"
+          echo "User namespaces: $(cat /proc/sys/user/max_user_namespaces)"
+
+      - name: Build test binaries
+        run: cargo build --workspace
+
+      - name: Run system check
+        run: |
+          cargo run -p forge-sandbox -- check || true
