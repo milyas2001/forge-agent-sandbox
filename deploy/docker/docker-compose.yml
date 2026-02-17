@@ -1,0 +1,145 @@
+# FORGE Docker Compose - Local Development Stack
+#
+# Usage:
+#   docker compose up -d
+#   docker compose logs -f forge-governor
+#   docker compose exec forge-sandbox forge-sandbox check
+#
+# Requires: Docker 24+ with cgroups v2 enabled
+version: "3.9"
+
+services:
+  # -------------------------------------------------------
+  # Sandbox Runtime
+  # -------------------------------------------------------
+  forge-sandbox:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    container_name: forge-sandbox
+    privileged: true
+    pid: host
+    security_opt:
+      - seccomp=unconfined
+      - apparmor=unconfined
+    cap_add:
+      - SYS_ADMIN
+      - SYS_PTRACE
+      - NET_ADMIN
+      - MKNOD
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+      - forge-rootfs:/opt/forge/rootfs
+      - forge-config:/opt/forge/config
+    networks:
+      - forge-internal
+    command: ["run", "--config", "/opt/forge/config/forge.toml", "--", "sleep", "infinity"]
+    restart: unless-stopped
+
+  # -------------------------------------------------------
+  # Resource Governor
+  # -------------------------------------------------------
+  forge-governor:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    container_name: forge-governor
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+      - forge-config:/opt/forge/config
+    networks:
+      - forge-internal
+    ports:
+      - "9092:9092"
+    entrypoint: ["forge-governor"]
+    command: ["start", "--api-addr", "0.0.0.0:9092", "--interval", "1"]
+    restart: unless-stopped
+
+  # -------------------------------------------------------
+  # Capability Filesystem
+  # -------------------------------------------------------
+  forge-capfs:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    container_name: forge-capfs
+    privileged: true
+    cap_add:
+      - SYS_ADMIN
+    devices:
+      - /dev/fuse:/dev/fuse
+    volumes:
+      - forge-capfs-mount:/mnt/forge-fs
+      - forge-config:/opt/forge/config
+    networks:
+      - forge-internal
+    entrypoint: ["forge-capfs"]
+    command: ["mount", "--mountpoint", "/mnt/forge-fs", "--backing", "/opt/forge/rootfs"]
+    restart: unless-stopped
+
+  # -------------------------------------------------------
+  # Network Firewall
+  # -------------------------------------------------------
+  forge-firewall:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    container_name: forge-firewall
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    network_mode: host
+    volumes:
+      - forge-config:/opt/forge/config
+    entrypoint: ["forge-firewall"]
+    command: ["start", "--config", "/opt/forge/config/forge.toml"]
+    restart: unless-stopped
+
+  # -------------------------------------------------------
+  # Code Executor
+  # -------------------------------------------------------
+  forge-executor:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    container_name: forge-executor
+    volumes:
+      - forge-config:/opt/forge/config
+    networks:
+      - forge-internal
+    ports:
+      - "9091:9091"
+    entrypoint: ["forge-executor"]
+    command: ["daemon", "--addr", "0.0.0.0:9091"]
+    restart: unless-stopped
+
+  # -------------------------------------------------------
+  # Dashboard
+  # -------------------------------------------------------
+  forge-dashboard:
+    image: nginx:alpine
+    container_name: forge-dashboard
+    volumes:
+      - ../../dashboard/dist:/usr/share/nginx/html:ro
+    networks:
+      - forge-internal
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    depends_on:
+      - forge-governor
+      - forge-executor
+
+volumes:
+  forge-rootfs:
+  forge-config:
+  forge-capfs-mount:
+
+networks:
+  forge-internal:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16

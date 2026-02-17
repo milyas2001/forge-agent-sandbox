@@ -1,0 +1,72 @@
+# FORGE Default Configuration
+# Used inside Docker containers.
+
+[sandbox]
+rootfs_path = "/opt/forge/rootfs"
+enable_networking = false
+hostname_prefix = "forge-agent"
+
+[sandbox.namespaces]
+mount = true
+pid = true
+net = true
+user = true
+uts = true
+ipc = true
+
+[sandbox.cgroup]
+memory_limit = "512M"
+cpu_quota_percent = 50
+pids_max = 64
+io_weight = 100
+
+[sandbox.seccomp]
+profile = "ai-agent"
+log_violations = true
+
+[capability_fs]
+mount_point = "/mnt/forge-fs"
+hmac_key_path = "/opt/forge/config/hmac.key"
+default_ttl_secs = 3600
+max_tokens_per_agent = 100
+
+[network]
+default_policy = "deny"
+enable_http_inspection = true
+dns_cache_ttl_secs = 300
+monitoring_mode = false
+
+[network.global_deny]
+hosts = ["169.254.169.254", "*.internal", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+
+[executor]
+backend = "process"
+timeout_secs = 30
+max_output_bytes = 10485760
+boot_timeout_ms = 150
+
+[executor.languages]
+python = "/usr/bin/python3"
+node = "/usr/bin/node"
+shell = "/bin/sh"
+
+[governor]
+interval_secs = 1
+dry_run = false
+api_addr = "0.0.0.0:9092"
+
+[governor.thresholds]
+cpu_warning_pct = 80.0
+cpu_critical_pct = 95.0
+memory_warning_pct = 75.0
+memory_critical_pct = 90.0
+pids_warning_pct = 80.0
+pids_critical_pct = 95.0
+
+[governor.budget]
+default_budget = 1000.0
+cpu_cost_per_sec = 1.0
+memory_cost_per_mb_sec = 0.1
+io_cost_per_kops = 0.5
+network_cost_per_mb = 2.0
+api_call_cost = 5.0
